@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Social Engineering Game</title>
+
+  <!-- 正しいCSSの読み込み（これが無いとCSSが効かない） -->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- =============================== -->
+  <!-- TOP TIMER -->
+  <!-- =============================== -->
+  <header class="topbar">
+    <div class="timer-wrap" aria-label="Time bar (30 secs)">
+      <div id="timerBar" class="timer-bar"></div>
+    </div>
+    <div class="timer-label">Time bar (30 secs)</div>
+  </header>
+
+  <main class="stage">
+
+    <!-- =============================== -->
+    <!-- START SCREEN -->
+    <!-- =============================== -->
+    <section id="startScreen" class="start-screen" aria-labelledby="title">
+      <h1 id="title">Social Engineering Game</h1>
+      <p class="lead">Choose your character, then press Start.</p>
+
+      <div class="char-picker" role="list" aria-label="Character choices">
+        <button class="char" data-id="crimson" data-color="#ef4444">
+          <span class="char-circle" style="--ch:#ef4444"></span>
+          <span class="char-name">Crimson</span>
+        </button>
+        <button class="char" data-id="azure" data-color="#60a5fa">
+          <span class="char-circle" style="--ch:#60a5fa"></span>
+          <span class="char-name">Azure</span>
+        </button>
+        <button class="char" data-id="lime" data-color="#22c55e">
+          <span class="char-circle" style="--ch:#22c55e"></span>
+          <span class="char-name">Lime</span>
+        </button>
+      </div>
+
+      <button id="startBtn" class="btn-primary" disabled>Start</button>
+      <div id="lastStatus" class="last-score"></div>
+    </section>
+
+
+    <!-- =============================== -->
+    <!-- GAME SCREEN -->
+    <!-- =============================== -->
+    <section id="gameScreen" class="game-screen hidden">
+
+      <section id="questionPanel" class="question-panel">
+        <div class="q-head">
+          <span id="categoryBadge" class="badge">Category</span>
+          <em id="subtitleText">Subtitle</em>
+        </div>
+        <div id="promptText" class="q-body"></div>
+      </section>
+
+      <section id="choices" class="choices-grid"></section>
+
+      <div class="player-area">
+        <div class="arrow">↑</div>
+        <div class="player"></div>
+        <div class="swipe-hint">Swipe to move (or use ← →)</div>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+
+      <footer class="track">
+        <div class="track-rail">
+          <div id="trackProgress" class="track-progress"></div>
+          <div id="trackRunner" class="track-runner"></div>
+        </div>
+        <div id="trackText" class="track-text">0 / 0 cleared</div>
+      </footer>
+    </section>
+
+
+    <!-- =============================== -->
+    <!-- CLEAR OVERLAY -->
+    <!-- =============================== -->
+    <div id="clearOverlay" class="clear-overlay hidden" hidden>
+      <div class="clear-card">
+        <h2>🎉 CLEAR!</h2>
+        <p>You answered all questions correctly.</p>
+        <button id="againBtn" class="btn-primary">Back to Start</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 正しい JS の読み込み（Safari でも絶対動く形） -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html> 

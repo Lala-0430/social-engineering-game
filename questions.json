@@ -1,0 +1,138 @@
+[
+  {
+    "type": "TF",
+    "category": "Phishing Basics",
+    "subtitle": "Is this true or false?",
+    "prompt": "Legitimate organizations will NEVER make spelling mistakes in emails.",
+    "answer": false,
+    "explain": "Typos can occur anywhere. Don’t use spelling alone to judge legitimacy—check domains, links, and context."
+  },
+  {
+    "type": "TF",
+    "category": "Vishing",
+    "subtitle": "Is this true or false?",
+    "prompt": "If a caller pressures you to act immediately, it may be a vishing red flag.",
+    "answer": true,
+    "explain": "Urgency is a classic social engineering tactic, especially in vishing (voice phishing)."
+  },
+  {
+    "type": "TF",
+    "category": "Smishing",
+    "subtitle": "Is this true or false?",
+    "prompt": "SMS messages can contain phishing links just like emails.",
+    "answer": true,
+    "explain": "That’s smishing—phishing delivered via SMS or chat apps."
+  },
+  {
+    "type": "MCQ",
+    "category": "Smishing",
+    "subtitle": "Identify the attack",
+    "prompt": "You get a text: “Your parcel is held at customs. Pay the fee here: short.link/xz.” What is this?",
+    "choices": [
+      "Phishing — email-based credential theft",
+      "Vishing — voice call-based social engineering",
+      "Smishing — phishing delivered via SMS",
+      "Tailgating — following someone into a secure building"
+    ],
+    "answer": 2,
+    "explain": "Delivered via SMS, so it’s smishing. The payment link is a red flag."
+  },
+  {
+    "type": "MCQ",
+    "category": "Phishing",
+    "subtitle": "Spot the red flag",
+    "prompt": "An email from it-support@univ-secure.com asks you to reset your password. Your university’s real domain is univ.edu.",
+    "choices": [
+      "It’s legitimate because it mentions your university.",
+      "It’s phishing because the sender uses a look‑alike domain.",
+      "It’s harmless spam since no attachment is included.",
+      "It must be safe if the link uses HTTPS."
+    ],
+    "answer": 1,
+    "explain": "Look‑alike domains (univ-secure.com vs univ.edu) are a classic phishing indicator."
+  },
+  {
+    "type": "MCQ",
+    "category": "Physical Security",
+    "subtitle": "Recognize risky behavior",
+    "prompt": "A stranger carrying coffee asks you to hold the door to a badge-controlled area. What attack is this?",
+    "choices": [
+      "Shoulder surfing — watching someone type credentials",
+      "Tailgating — entering by following someone else",
+      "Dumpster diving — searching trash for sensitive info",
+      "Baiting — luring with a USB or freebie"
+    ],
+    "answer": 1,
+    "explain": "They’re attempting to enter without proper authorization by following you—tailgating."
+  },
+  {
+    "type": "MCQ",
+    "category": "Vishing",
+    "subtitle": "Phone pressure",
+    "prompt": "A caller claims to be from your bank and asks for your full card number and PIN to ‘verify your identity’. What should you conclude?",
+    "choices": [
+      "It’s legitimate if the caller ID shows the bank’s number.",
+      "It’s vishing—banks never ask for full card numbers and PINs over the phone.",
+      "It’s safe if you only share the last 4 digits of your PIN.",
+      "It’s routine because they already know your name."
+    ],
+    "answer": 1,
+    "explain": "Caller ID can be spoofed; banks do not ask for card number + PIN. This is vishing."
+  },
+  {
+    "type": "MCQ",
+    "category": "Baiting",
+    "subtitle": "Tempting media",
+    "prompt": "You find a USB drive labeled “Exam Answers” in the hallway. What is the primary risk?",
+    "choices": [
+      "Baiting — plugging it in could install malware",
+      "Phishing — you might receive fake login emails",
+      "Smishing — it could send you malicious texts",
+      "Pretexting — someone will call to ask about the USB"
+    ],
+    "answer": 0,
+    "explain": "A tempting physical lure is baiting. Plugging it in may execute malware."
+  },
+  {
+    "type": "MCQ",
+    "category": "Quishing",
+    "subtitle": "QR code trap",
+    "prompt": "A poster on campus shows a QR code: “Free Wi‑Fi upgrade — scan to activate.” Which is the safest action?",
+    "choices": [
+      "Scan it quickly before it’s taken down.",
+      "Type your university credentials after scanning only if the page looks official.",
+      "Ignore the QR and navigate to the official Wi‑Fi portal manually.",
+      "Ask a friend if they scanned it; if they’re fine, it’s safe."
+    ],
+    "answer": 2,
+    "explain": "Malicious QR codes (quishing) can lead to fake login pages. Navigate to the official portal yourself."
+  },
+  {
+    "type": "MCQ",
+    "category": "Safe Practices",
+    "subtitle": "Link hygiene",
+    "prompt": "What is the BEST way to verify a login link in an unexpected security alert email?",
+    "choices": [
+      "Click the link but use a VPN first.",
+      "Hover to preview the URL and, if unsure, type the official site address manually.",
+      "Reply to the email and ask if it’s safe.",
+      "Open the link on your phone, not your laptop."
+    ],
+    "answer": 1,
+    "explain": "Previewing links helps, but best practice is to navigate to the site yourself from a known-good URL."
+  },
+  {
+    "type": "MCQ",
+    "category": "Attachments",
+    "subtitle": "File attachment risk",
+    "prompt": "You receive an invoice attachment (.zip) from an unknown sender asking urgent payment. What is the safest response?",
+    "choices": [
+      "Open it in a different browser.",
+      "Forward the email to classmates to see if they got it too.",
+      "Do not open the file; verify the request via a known, separate channel.",
+      "Disable your antivirus temporarily to avoid false positives."
+    ],
+    "answer": 2,
+    "explain": "Unexpected attachments with urgency are dangerous. Verify through a known contact method; don’t open the file."
+  }
+]

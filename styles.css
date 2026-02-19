@@ -1,0 +1,158 @@
+/* === Global theme (accessible contrast) === */
+:root{
+  --bg:#0f172a;          /* slate-900 */
+  --panel:#111827;       /* gray-900 */
+  --card:#1f2937;        /* gray-800 */
+  --text:#e5e7eb;        /* gray-200 */
+  --muted:#cbd5e1;       /* slate-300 */
+  --accent:#22c55e;      /* green-500 */
+  --warn:#f59e0b;        /* amber-500 */
+  --error:#ef4444;       /* red-500 */
+  --true:#7c3aed;        /* purple-600 */
+  --false:#0b2455;       /* deep navy */
+  --c:#42b3ff;           /* choice C */
+  --d:#22c55e;           /* choice D */
+
+  /* Selected player color (updated from JS) */
+  --player-color:#ffffff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.hidden{display:none}
+
+/* === Top timer bar === */
+.topbar{
+  position:sticky; top:0; z-index:10;
+  background:var(--panel);
+  padding:8px 16px; border-bottom:1px solid #0b1324;
+  display:flex; align-items:center; gap:12px;
+}
+.timer-wrap{flex:1; height:16px; background:#2c3449; border:1px solid #0b1324; border-radius:8px; overflow:hidden}
+.timer-bar{height:100%; width:100%; background:linear-gradient(90deg, var(--accent), var(--warn)); transition:width .1s linear}
+.timer-label{font-size:12px; color:var(--muted)}
+
+/* === Stage layout === */
+.stage{max-width:1000px; margin:20px auto; padding:16px}
+
+/* ===== Start Screen ===== */
+.start-screen{
+  background:var(--card);
+  border:2px solid #334155; border-radius:12px;
+  padding:20px; margin-bottom:18px; text-align:center;
+}
+.start-screen .lead{color:var(--muted); margin-top:0}
+.char-picker{
+  display:grid; grid-template-columns:repeat(3, 1fr);
+  gap:16px; margin:16px auto 18px; max-width:560px;
+}
+.char{
+  background:transparent; border:0; cursor:pointer; color:var(--text);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  padding:8px 4px; border-radius:10px;
+}
+.char:focus-visible{outline:3px solid #fff}
+.char-circle{
+  width:72px; height:72px; border-radius:50%;
+  background:var(--ch); border:3px solid #0b1324;
+  box-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+.char.selected .char-circle{
+  outline:4px solid #fff; box-shadow:0 0 0 4px rgba(255,255,255,.18);
+}
+.char-name{font-weight:700}
+.btn-primary{
+  background:var(--accent); color:#04200f; border:0;
+  padding:10px 16px; border-radius:8px; font-weight:800; cursor:pointer;
+}
+.btn-primary:disabled{opacity:.6; cursor:not-allowed}
+.last-score{margin-top:10px; color:var(--muted)}
+
+/* ===== Game Screen ===== */
+.question-panel{
+  background:var(--card); border:2px solid #334155; border-radius:8px;
+  min-height:160px; padding:16px 20px; font-size:18px; line-height:1.6;
+}
+.q-head{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+.badge{
+  display:inline-block; font-size:12px; font-weight:800; letter-spacing:.3px;
+  background:#334155; color:#cfe2ff; border:1px solid #475569;
+  padding:3px 8px; border-radius:999px; text-transform:uppercase;
+}
+.q-body{white-space:pre-wrap}
+
+.choices-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:16px 0 18px;
+}
+.choice{
+  display:flex; align-items:center; justify-content:flex-start;
+  min-height:68px; border-radius:8px; border:2px solid #0b1324;
+  color:#fff; font-weight:700; font-size:18px; letter-spacing:.2px;
+  cursor:pointer; user-select:none; transition:transform .05s ease, filter .05s;
+  padding:12px 14px; white-space:normal; line-height:1.4; text-align:left; word-break:break-word;
+}
+.choice:active{transform:scale(.98)}
+.choice.true{background:var(--true)}
+.choice.false{background:var(--false)}
+.choice.a{background:var(--true)}
+.choice.b{background:#0a2466}
+.choice.c{background:var(--c)}
+.choice.d{background:var(--d)}
+.choice[disabled]{opacity:.6; cursor:not-allowed}
+
+.player-area{display:flex; flex-direction:column; align-items:center; gap:6px; margin:8px 0 8px}
+.arrow{opacity:.7}
+.player{width:18px; height:18px; border-radius:50%; background:var(--player-color)}
+.swipe-hint{font-size:12px; color:var(--muted)}
+
+.feedback{min-height:28px; margin-top:6px; font-weight:700}
+.feedback.ok{color:var(--accent)}
+.feedback.err{color:var(--error)}
+
+/* ===== Bottom Track (progress road) ===== */
+.track{margin-top:16px}
+.track-rail{
+  position:relative; height:14px; background:#263043; border-radius:999px; overflow:hidden;
+  border:1px solid #0b1324;
+}
+.track-progress{
+  position:absolute; left:0; top:0; bottom:0; width:0%;
+  background:linear-gradient(90deg, var(--accent), #a3e635);
+  transition:width .25s ease;
+}
+.track-runner{
+  position:absolute; top:50%; transform:translate(-50%, -50%);
+  width:18px; height:18px; border-radius:50%; background:var(--player-color);
+  border:2px solid #0b1324; box-shadow:0 2px 8px rgba(0,0,0,.4);
+  left:0%;
+  transition:left .25s ease;
+}
+.track-text{color:var(--muted); font-size:12px; margin-top:6px; text-align:right}
+
+/* ===== CLEAR Overlay ===== */
+.clear-overlay{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.55);
+}
+.clear-card{
+  background:#0b1224; border:2px solid #334155; border-radius:12px; padding:24px; text-align:center;
+  max-width:360px; width:92%;
+}
+.clear-card h2{margin:0 0 8px}
+
+/* Responsive */
+@media (max-width:720px){
+  .question-panel{min-height:140px; font-size:17px}
+  .choices-grid{gap:12px; grid-template-columns:1fr}
+  .choice{min-height:56px; font-size:17px}
+}
+/* --- Ensure overlay actually hides even if overlay styles come later --- */
+.clear-overlay.hidden,
+.clear-overlay[hidden],
+.hidden[hidden] { display: none !important; }
